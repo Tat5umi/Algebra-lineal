@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 3 · Determinantes — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap3.js"></script>
+</head>
+<body data-page="cap3">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 3</div>
+  <h1>Determinantes</h1>
+  <p>Expansión por cofactores, propiedades bajo operaciones de fila, regla de Cramer y la interpretación del determinante como factor de área y volumen.</p>
+</header>
+
+<section class="tool" id="cofactores">
+  <header>
+    <span class="secref">Sección 3.1</span>
+    <h2>Expansión por cofactores</h2>
+    <p class="lede">Elige la fila o columna para expandir. Conviene la que tiene más ceros: esos términos se anulan sin calcular su menor.</p>
+  </header>
+  <div class="concept"><p>\(\det A=a_{i1}C_{i1}+a_{i2}C_{i2}+\cdots+a_{in}C_{in}\) con \(C_{ij}=(-1)^{i+j}\det A_{ij}\), donde \(A_{ij}\) es \(A\) sin la fila \(i\) ni la columna \(j\). Si \(A\) es triangular, \(\det A\) es el producto de la diagonal (teorema 2).</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div id="c-ed"></div>
+      <div class="row"><label>Expandir por <select id="c-by"></select></label></div>
+      <p class="muted" id="c-tip"></p>
+    </div>
+    <div class="out" id="c-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="propiedades">
+  <header>
+    <span class="secref">Sección 3.2</span>
+    <h2>Determinante por reducción por filas</h2>
+    <p class="lede">Se lleva \(A\) a forma escalonada \(U\) solo con reemplazos e intercambios. Entonces \(\det A=(-1)^r\cdot(\text{producto de los pivotes de }U)\), con \(r\) el número de intercambios.</p>
+  </header>
+  <div class="concept"><p><b>Teorema 3:</b> un reemplazo no cambia el determinante; un intercambio le cambia el signo; escalar una fila por \(k\) multiplica el determinante por \(k\). Además \(\det AB=(\det A)(\det B)\) y \(\det A^{T}=\det A\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div id="d-ed"></div><div id="d-sum" class="result"></div></div>
+    <div class="out" id="d-steps"></div>
+  </div>
+</section>
+
+<section class="tool" id="cramer">
+  <header>
+    <span class="secref">Sección 3.3</span>
+    <h2>Regla de Cramer e inversa por adjunta</h2>
+    <p class="lede">Si \(\det A\neq0\), la solución única de \(A\mathbf{x}=\mathbf{b}\) es \(x_i=\det A_i(\mathbf{b})/\det A\), donde \(A_i(\mathbf{b})\) es \(A\) con la columna \(i\) reemplazada por \(\mathbf{b}\).</p>
+  </header>
+  <div class="cols">
+    <div class="stack"><div id="k-A"></div><div id="k-b"></div></div>
+    <div class="out" id="k-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="area">
+  <header>
+    <span class="secref">Sección 3.3</span>
+    <h2>Área, orientación y transformaciones</h2>
+    <p class="lede">Arrastra las columnas \(\mathbf{a}_1\) y \(\mathbf{a}_2\). El área del paralelogramo que determinan es \(|\det A|\); el signo dice si se conserva la orientación. El círculo unitario se transforma en una elipse de área \(\pi\,|\det A|\) (teorema 10).</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack"><div id="a-out" class="result"></div><label class="row"><input type="checkbox" id="a-circ" checked> Mostrar el círculo unitario y su imagen</label></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="a-cv" aria-label="Paralelogramo determinado por dos vectores"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>a₁</span><span><i style="background:var(--c2)"></i>a₂</span><span><i style="background:var(--c3)"></i>orientación positiva</span><span><i style="background:var(--c4)"></i>orientación negativa</span></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
