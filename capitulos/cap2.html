@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 2 · Álgebra de matrices — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap2.js"></script>
+</head>
+<body data-page="cap2">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 2</div>
+  <h1>Álgebra de matrices</h1>
+  <p>Operaciones con matrices, inversa, el teorema de la matriz invertible, factorización LU, el modelo de Leontief, gráficos por computadora y subespacios de \(\mathbb{R}^n\).</p>
+</header>
+
+<section class="tool" id="producto">
+  <header>
+    <span class="secref">Sección 2.1</span>
+    <h2>Operaciones y producto de matrices</h2>
+    <p class="lede">Elige la operación. En el producto \(AB\), haz clic en una entrada del resultado para ver qué fila de \(A\) y qué columna de \(B\) la producen.</p>
+  </header>
+  <div class="concept"><p><b>Regla fila-columna:</b> \((AB)_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}\). Si \(A\) es \(m\times n\), \(B\) debe tener \(n\) filas. En general \(AB\neq BA\).</p></div>
+  <div class="cols">
+    <div class="stack">
+      <div id="p-A"></div><div id="p-B"></div>
+      <div class="row"><label>Operación <select id="p-op">
+        <option value="mul">AB</option><option value="bmul">BA</option><option value="add">A + B</option><option value="sub">A − B</option>
+        <option value="kA">kA</option><option value="tA">Aᵀ</option><option value="pow">Aᵏ</option></select></label>
+        <label id="p-kl" hidden>k <input type="text" id="p-k" value="2" style="width:70px"></label></div>
+    </div>
+    <div class="out"><div id="p-out"></div><div id="p-cell" class="result" hidden></div></div>
+  </div>
+</section>
+
+<section class="tool" id="inversa">
+  <header>
+    <span class="secref">Sección 2.2</span>
+    <h2>La inversa por reducción de [A I]</h2>
+    <p class="lede">Si \(A\) es equivalente por filas a \(I\), las mismas operaciones convierten \(I\) en \(A^{-1}\) (teorema 7).</p>
+  </header>
+  <div class="concept"><p>Para \(2\times2\): \(A^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&amp;-b\\-c&amp;a\end{bmatrix}\) si \(ad-bc\neq0\). En general se reduce \([A\ \ I]\sim[I\ \ A^{-1}]\); si la parte izquierda no llega a \(I\), \(A\) no es invertible.</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div id="v-ed"></div><div id="v-sum" class="result"></div></div>
+    <div class="out" id="v-steps"></div>
+  </div>
+</section>
+
+<section class="tool" id="tmi">
+  <header>
+    <span class="secref">Sección 2.3</span>
+    <h2>Teorema de la matriz invertible</h2>
+    <p class="lede">Para una matriz cuadrada, las doce afirmaciones del teorema 8 son todas verdaderas o todas falsas. Aquí se verifica cada una para tu matriz.</p>
+  </header>
+  <div class="cols">
+    <div id="m-ed"></div>
+    <div class="out" id="m-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="lu">
+  <header>
+    <span class="secref">Sección 2.5</span>
+    <h2>Factorización LU</h2>
+    <p class="lede">Se reduce \(A\) a una forma escalonada \(U\) usando solo reemplazos de fila hacia abajo. Los multiplicadores forman la matriz triangular inferior \(L\). Con \(\mathbf{b}\) se resuelve \(L\mathbf{y}=\mathbf{b}\) y luego \(U\mathbf{x}=\mathbf{y}\).</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack"><div id="l-ed"></div><div id="l-b"></div></div>
+    <div class="out" id="l-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="leontief">
+  <header>
+    <span class="secref">Sección 2.6</span>
+    <h2>El modelo de entrada y salida de Leontief</h2>
+    <p class="lede">\(C\) es la matriz de consumo (columna \(j\): lo que consume el sector \(j\) por unidad producida) y \(\mathbf{d}\) la demanda final. La producción que la satisface resuelve \((I-C)\mathbf{x}=\mathbf{d}\).</p>
+  </header>
+  <div class="concept"><p>Si las sumas de las columnas de \(C\) son menores que 1, \(I-C\) es invertible y \((I-C)^{-1}=I+C+C^2+\cdots\) (teorema 11). La tabla muestra cómo se acercan las sumas parciales.</p></div>
+  <div class="cols">
+    <div class="stack"><div id="e-C"></div><div id="e-d"></div></div>
+    <div class="out" id="e-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="graficos">
+  <header>
+    <span class="secref">Sección 2.7</span>
+    <h2>Gráficos por computadora: coordenadas homogéneas</h2>
+    <p class="lede">Agrega transformaciones a la lista. Cada una es una matriz \(3\times3\) y la composición es el producto, aplicado de derecha a izquierda: el orden importa.</p>
+  </header>
+  <div class="concept"><p>Con coordenadas homogéneas \((x, y)\mapsto(x, y, 1)\), la traslación también se vuelve lineal: \(\begin{bmatrix}1&amp;0&amp;h\\0&amp;1&amp;k\\0&amp;0&amp;1\end{bmatrix}\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="ops">
+        <select id="h-type" aria-label="Transformación">
+          <option value="tr">Traslación (h, k)</option><option value="rot">Rotación φ (grados)</option><option value="sc">Escala (s, t)</option>
+          <option value="sh">Corte horizontal k</option><option value="rx">Reflexión eje x</option><option value="ry">Reflexión eje y</option></select>
+        <input type="text" id="h-p1" value="2" aria-label="Parámetro 1"><input type="text" id="h-p2" value="1" aria-label="Parámetro 2">
+        <button class="btn primary" type="button" id="h-add">Agregar</button>
+        <button class="btn" type="button" id="h-clear">Vaciar</button>
+      </div>
+      <div id="h-list" class="stack"></div>
+      <div id="h-mat" class="result"></div>
+    </div>
+    <div class="stack">
+      <div class="canvas"><canvas id="h-cv" aria-label="Figura original y transformada"></canvas></div>
+      <div class="legend"><span><i style="background:var(--muted)"></i>original</span><span><i style="background:var(--c4)"></i>después de todas las transformaciones</span><span><i style="background:var(--c5)"></i>pasos intermedios</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="subespacios">
+  <header>
+    <span class="secref">Secciones 2.8 y 2.9</span>
+    <h2>Col A, Nul A, bases y rango</h2>
+    <p class="lede">Las columnas pivote de \(A\) (de la matriz original, no de la escalonada) forman una base de \(\operatorname{Col}A\). Las soluciones de \(A\mathbf{x}=\mathbf{0}\) en forma paramétrica dan una base de \(\operatorname{Nul}A\).</p>
+  </header>
+  <div class="concept"><p><b>Teorema del rango:</b> si \(A\) tiene \(n\) columnas, \(\operatorname{rango}A+\dim\operatorname{Nul}A=n\).</p></div>
+  <div class="cols">
+    <div id="s-ed"></div>
+    <div class="out" id="s-out"></div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>

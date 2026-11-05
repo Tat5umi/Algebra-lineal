@@ -58,7 +58,8 @@
       if (hlr.has(i) || hlc.has(j)) return `\\htmlClass{hl}{${t}}`;
       return t;
     }).join(' & ')).join(' \\\\ ');
-    return `\\left[\\begin{array}{${spec}}${rows}\\end{array}\\right]`;
+    const frac = /\\frac/.test(rows);
+    return `${frac ? '{\\def\\arraystretch{1.65}' : ''}\\left[\\begin{array}{${spec}}${rows}\\end{array}\\right]${frac ? '}' : ''}`;
   }
   const texV = (v, opts) => texM(v.map((x) => [x]), opts);
   const texVrow = (v) => `(${v.map(fTex).join(',\\,')})`;
