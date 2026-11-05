@@ -158,7 +158,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   // ======================= Subespacios =======================
   const edS = matrixEditor('#s-ed', { label: 'A', rows: 3, cols: 5, value: [[-3, 6, -1, 1, -7], [1, -2, 2, 3, -1], [2, -4, 5, 8, -4]], maxR: 7, maxC: 7,
-    presets: [{ name: 'Ej. 2.8 / 4.2', value: [[-3, 6, -1, 1, -7], [1, -2, 2, 3, -1], [2, -4, 5, 8, -4]] }, { name: 'Rango completo', value: [[1, 2], [3, 4], [5, 7]] }], onChange: () => runS() });
+    presets: [{ name: 'Ej. 4.2', value: [[-3, 6, -1, 1, -7], [1, -2, 2, 3, -1], [2, -4, 5, 8, -4]] }, { name: 'Rango completo', value: [[1, 2], [3, 4], [5, 7]] }], onChange: () => runS() });
   function runS() {
     const out = $('#s-out'); const A = guard(out, () => edS.get()); if (!A) return; out.replaceChildren();
     const S = subspaces(A); const n = A[0].length, m = A.length;

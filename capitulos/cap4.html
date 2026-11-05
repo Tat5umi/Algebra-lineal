@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 4 · Espacios vectoriales — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap4.js"></script>
+</head>
+<body data-page="cap4">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 4</div>
+  <h1>Espacios vectoriales</h1>
+  <p>Subespacios, bases y coordenadas, también en espacios de polinomios; cambio de base, ecuaciones en diferencias y cadenas de Markov.</p>
+</header>
+
+<section class="tool" id="polinomios">
+  <header>
+    <span class="secref">Secciones 4.1, 4.3 y 4.4</span>
+    <h2>Polinomios: independencia, bases y coordenadas</h2>
+    <p class="lede">Escribe polinomios en \(t\), uno por línea. Cada uno se identifica con su vector de coeficientes en la base estándar \(\{1, t, t^2, \dots\}\) (isomorfismo de la sección 4.4), así que todo se decide con reducción por filas.</p>
+  </header>
+  <div class="concept"><p>Un conjunto de \(n+1\) polinomios de \(\mathbb{P}_n\) es una base si y solo si sus vectores de coordenadas son linealmente independientes. Las coordenadas \([\mathbf{p}]_{\mathcal{B}}\) resuelven \(P_{\mathcal{B}}\,[\mathbf{p}]_{\mathcal{B}}=[\mathbf{p}]_{\text{estándar}}\).</p></div>
+  <div class="cols">
+    <div class="stack">
+      <label class="stack"><span class="lbl">Polinomios b₁, b₂, …</span><textarea id="po-in" rows="4" style="font-family:var(--f-mono);font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink)">1 + t^2
+t + t^2
+1 + 2t + t^2</textarea></label>
+      <label class="stack"><span class="lbl">Polinomio p (opcional, para hallar sus coordenadas)</span><input type="text" id="po-p" value="1 + 4t + 7t^2"></label>
+      <div class="row"><select id="po-pre" aria-label="Ejemplos"></select><button class="btn primary" type="button" id="po-go">Analizar</button></div>
+    </div>
+    <div class="out" id="po-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="coordenadas">
+  <header>
+    <span class="secref">Sección 4.4</span>
+    <h2>Sistemas de coordenadas en ℝ²</h2>
+    <p class="lede">Arrastra los vectores de la base \(\mathcal{B}=\{\mathbf{b}_1,\mathbf{b}_2\}\) y el punto \(\mathbf{x}\). La rejilla inclinada es la «cuadrícula» de \(\mathcal{B}\): \([\mathbf{x}]_{\mathcal{B}}\) dice cuántos pasos dar en cada dirección.</p>
+  </header>
+  <div class="concept"><p>\(\mathbf{x}=P_{\mathcal{B}}[\mathbf{x}]_{\mathcal{B}}\) con \(P_{\mathcal{B}}=[\mathbf{b}_1\ \mathbf{b}_2]\), la matriz de cambio de coordenadas de \(\mathcal{B}\) a la base estándar. Por eso \([\mathbf{x}]_{\mathcal{B}}=P_{\mathcal{B}}^{-1}\mathbf{x}\).</p></div>
+  <div class="cols wide-r">
+    <div id="co-out" class="result"></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="co-cv" aria-label="Base B y punto x"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>b₁</span><span><i style="background:var(--c2)"></i>b₂</span><span><i style="background:var(--c3)"></i>x</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="cambio">
+  <header>
+    <span class="secref">Sección 4.7</span>
+    <h2>Cambio de base</h2>
+    <p class="lede">Escribe las bases \(\mathcal{B}\) y \(\mathcal{C}\) de \(\mathbb{R}^n\) como columnas. La matriz de cambio de coordenadas sale de reducir \([\,\mathbf{c}_1\ \cdots\ \mathbf{c}_n\ \ \mathbf{b}_1\ \cdots\ \mathbf{b}_n\,]\sim[\,I\ \ P_{\mathcal{C}\leftarrow\mathcal{B}}\,]\).</p>
+  </header>
+  <div class="concept"><p>\([\mathbf{x}]_{\mathcal{C}}=P_{\mathcal{C}\leftarrow\mathcal{B}}\,[\mathbf{x}]_{\mathcal{B}}\), y las columnas de \(P_{\mathcal{C}\leftarrow\mathcal{B}}\) son \([\mathbf{b}_1]_{\mathcal{C}},\dots,[\mathbf{b}_n]_{\mathcal{C}}\). Además \(P_{\mathcal{B}\leftarrow\mathcal{C}}=(P_{\mathcal{C}\leftarrow\mathcal{B}})^{-1}\).</p></div>
+  <div class="cols">
+    <div class="stack"><div id="cb-B"></div><div id="cb-C"></div><div id="cb-x"></div></div>
+    <div class="out" id="cb-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="diferencias">
+  <header>
+    <span class="secref">Sección 4.8</span>
+    <h2>Ecuaciones en diferencias lineales</h2>
+    <p class="lede">Para \(y_{k+n}+a_1y_{k+n-1}+\cdots+a_ny_k=0\), las soluciones de la forma \(r^k\) salen de la ecuación auxiliar \(r^n+a_1r^{n-1}+\cdots+a_n=0\). Escribe los coeficientes y los valores iniciales.</p>
+  </header>
+  <div class="concept"><p>El conjunto de soluciones es un subespacio de dimensión \(n\) del espacio de señales \(\mathbb{S}\) (teorema 17). Con \(n\) raíces distintas, \(\{r_1^k,\dots,r_n^k\}\) es una base.</p></div>
+  <div class="cols">
+    <div class="stack">
+      <label class="stack"><span class="lbl">Coeficientes a₁, …, aₙ (separados por comas)</span><input type="text" id="df-a" value="-1, -2"></label>
+      <label class="stack"><span class="lbl">Valores iniciales y₀, …, yₙ₋₁</span><input type="text" id="df-y" value="1, 2"></label>
+      <div class="row"><select id="df-pre" aria-label="Ejemplos"></select></div>
+      <div id="df-res" class="result"></div>
+    </div>
+    <div class="stack"><div class="canvas short"><canvas id="df-cv" aria-label="Términos de la sucesión"></canvas></div><div id="df-tab"></div></div>
+  </div>
+</section>
+
+<section class="tool" id="markov">
+  <header>
+    <span class="secref">Sección 4.9</span>
+    <h2>Cadenas de Markov</h2>
+    <p class="lede">\(P\) es una matriz estocástica (columnas de probabilidad) y \(\mathbf{x}_0\) el estado inicial. La cadena es \(\mathbf{x}_{k+1}=P\mathbf{x}_k\); el vector de estado estable cumple \(P\mathbf{q}=\mathbf{q}\).</p>
+  </header>
+  <div class="concept"><p>Si \(P\) es <b>regular</b> (alguna potencia tiene todas sus entradas positivas), existe un único \(\mathbf{q}\) estable y \(\mathbf{x}_k\to\mathbf{q}\) para todo \(\mathbf{x}_0\) (teorema 18). Se halla resolviendo \((P-I)\mathbf{x}=\mathbf{0}\).</p></div>
+  <div class="cols">
+    <div class="stack"><div id="mk-P"></div><div id="mk-x"></div><div id="mk-sl"></div></div>
+    <div class="out" id="mk-out"></div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
