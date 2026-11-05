@@ -173,7 +173,7 @@
       this.drawFn && this.drawFn(c, this);
       this.handles.forEach((hd) => { if (hd.hidden && hd.hidden()) return; const [x, y] = hd.get(); c.beginPath(); c.arc(this.X(x), this.Y(y), hd.r || 6, 0, 2 * Math.PI); c.fillStyle = P.bg; c.fill(); c.lineWidth = 2.5; c.strokeStyle = hd.color ? hd.color(P) : P.ink; c.stroke(); });
     }
-    step() { const raw = this.view.span / 10; const m = 10 ** Math.floor(Math.log10(raw)); const n = raw / m; return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * m; }
+    step() { const raw = 64 / this.s; const m = 10 ** Math.floor(Math.log10(raw)); const n = raw / m; return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * m; }
     grid() {
       const c = this.ctx, P = this.P, { x0, x1, y0, y1 } = this.bounds, st = this.step();
       c.lineWidth = 1; c.strokeStyle = P.grid; c.beginPath();

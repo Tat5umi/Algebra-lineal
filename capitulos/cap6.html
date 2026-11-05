@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 6 · Ortogonalidad y mínimos cuadrados — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap6.js"></script>
+</head>
+<body data-page="cap6">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 6</div>
+  <h1>Ortogonalidad y mínimos cuadrados</h1>
+  <p>Producto interior y proyecciones, el proceso de Gram–Schmidt y la factorización QR, mínimos cuadrados, ajuste de curvas, espacios con producto interior y series de Fourier.</p>
+</header>
+
+<section class="tool" id="proyeccion">
+  <header>
+    <span class="secref">Secciones 6.1 y 6.2</span>
+    <h2>Producto interior y proyección ortogonal en ℝ²</h2>
+    <p class="lede">Arrastra \(\mathbf{y}\) y \(\mathbf{u}\). La proyección \(\hat{\mathbf{y}}\) es el punto de la recta \(L=\operatorname{Gen}\{\mathbf{u}\}\) más cercano a \(\mathbf{y}\), y \(\mathbf{z}=\mathbf{y}-\hat{\mathbf{y}}\) es ortogonal a \(\mathbf{u}\).</p>
+  </header>
+  <div class="concept"><p>\(\hat{\mathbf{y}}=\operatorname{proy}_L\mathbf{y}=\dfrac{\mathbf{y}\cdot\mathbf{u}}{\mathbf{u}\cdot\mathbf{u}}\,\mathbf{u}\). Además \(\mathbf{u}\cdot\mathbf{v}=\|\mathbf{u}\|\|\mathbf{v}\|\cos\theta\), y \(\mathbf{u}\perp\mathbf{v}\) si y solo si \(\mathbf{u}\cdot\mathbf{v}=0\).</p></div>
+  <div class="cols wide-r">
+    <div id="pj-out" class="result"></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="pj-cv" aria-label="Proyección ortogonal"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c3)"></i>y</span><span><i style="background:var(--c1)"></i>u</span><span><i style="background:var(--c4)"></i>ŷ = proy y</span><span><i style="background:var(--c2)"></i>z = y − ŷ</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="gramschmidt">
+  <header>
+    <span class="secref">Secciones 6.3 y 6.4</span>
+    <h2>Gram–Schmidt, QR y proyección sobre un subespacio</h2>
+    <p class="lede">Escribe una base \(\{\mathbf{x}_1,\dots,\mathbf{x}_p\}\) de \(W\) como columnas. Se construye una base ortogonal con fracciones exactas, luego la ortonormal, \(Q\) y \(R\). Con \(\mathbf{y}\) se calcula \(\operatorname{proy}_W\mathbf{y}\).</p>
+  </header>
+  <div class="concept"><p>\(\mathbf{v}_k=\mathbf{x}_k-\displaystyle\sum_{i&lt;k}\frac{\mathbf{x}_k\cdot\mathbf{v}_i}{\mathbf{v}_i\cdot\mathbf{v}_i}\mathbf{v}_i\). Con una base ortogonal de \(W\), \(\operatorname{proy}_W\mathbf{y}=\sum\frac{\mathbf{y}\cdot\mathbf{v}_i}{\mathbf{v}_i\cdot\mathbf{v}_i}\mathbf{v}_i\) es el punto de \(W\) más cercano a \(\mathbf{y}\) (teorema de la mejor aproximación).</p></div>
+  <div class="cols">
+    <div class="stack"><div id="gs-ed"></div><div id="gs-y"></div></div>
+    <div class="out" id="gs-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="minimos">
+  <header>
+    <span class="secref">Sección 6.5</span>
+    <h2>Problemas de mínimos cuadrados</h2>
+    <p class="lede">Si \(A\mathbf{x}=\mathbf{b}\) no tiene solución, se busca \(\hat{\mathbf{x}}\) que minimice \(\|\mathbf{b}-A\mathbf{x}\|\). Los \(\hat{\mathbf{x}}\) son las soluciones de las ecuaciones normales \(A^{T}A\mathbf{x}=A^{T}\mathbf{b}\).</p>
+  </header>
+  <div class="cols">
+    <div class="stack"><div id="ls-A"></div><div id="ls-b"></div></div>
+    <div class="out" id="ls-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="ajuste">
+  <header>
+    <span class="secref">Sección 6.6</span>
+    <h2>Ajuste de curvas por mínimos cuadrados</h2>
+    <p class="lede">Haz clic para agregar puntos y arrástralos para moverlos. El modelo \(\mathbf{y}=X\boldsymbol{\beta}+\boldsymbol{\varepsilon}\) se resuelve con las ecuaciones normales \(X^{T}X\boldsymbol{\beta}=X^{T}\mathbf{y}\); los segmentos verticales son los residuos.</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="row" role="group" aria-label="Modelo"><button class="chip" type="button" data-deg="1" aria-pressed="true">Recta</button><button class="chip" type="button" data-deg="2" aria-pressed="false">Parábola</button><button class="chip" type="button" data-deg="3" aria-pressed="false">Cúbica</button><button class="chip" type="button" id="aj-clear">Borrar puntos</button><button class="chip" type="button" id="aj-demo">Datos de ejemplo</button></div>
+      <div id="aj-out" class="result"></div>
+    </div>
+    <div class="stack">
+      <div class="canvas"><canvas id="aj-cv" aria-label="Puntos y curva ajustada"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c3)"></i>datos</span><span><i style="background:var(--c4)"></i>curva de mínimos cuadrados</span><span><i style="background:var(--c2)"></i>residuos</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="legendre">
+  <header>
+    <span class="secref">Sección 6.7</span>
+    <h2>Gram–Schmidt en espacios de polinomios</h2>
+    <p class="lede">En \(\mathbb{P}_n\) con el producto interior \(\langle p,q\rangle=\int_{-1}^{1}p(t)q(t)\,dt\), Gram–Schmidt aplicado a \(1, t, t^2,\dots\) da los polinomios de Legendre. También puedes usar el producto por evaluación \(\langle p,q\rangle=\sum p(t_i)q(t_i)\) del libro.</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="row"><label>Producto interior <select id="lg-ip"><option value="int">∫ de −1 a 1</option><option value="ev">evaluación en puntos</option></select></label></div>
+      <label class="stack" id="lg-ptsl" hidden><span class="lbl">Puntos tᵢ</span><input type="text" id="lg-pts" value="-2, -1, 0, 1, 2"></label>
+      <label class="stack"><span class="lbl">Polinomios de partida (uno por línea)</span><textarea id="lg-in" rows="4" style="font-family:var(--f-mono);font-size:14px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink)">1
+t
+t^2
+t^3</textarea></label>
+      <div id="lg-out" class="result"></div>
+    </div>
+    <div class="stack"><div class="canvas short"><canvas id="lg-cv" aria-label="Polinomios ortogonales"></canvas></div><div class="legend" id="lg-leg"></div></div>
+  </div>
+</section>
+
+<section class="tool" id="fourier">
+  <header>
+    <span class="secref">Sección 6.8</span>
+    <h2>Aproximación de Fourier</h2>
+    <p class="lede">En \(C[0,2\pi]\) con \(\langle f,g\rangle=\int_0^{2\pi}fg\,dt\), las funciones \(1,\cos t,\operatorname{sen}t,\dots,\cos nt,\operatorname{sen}nt\) son ortogonales. La proyección de \(f\) sobre su generado es la aproximación de Fourier de orden \(n\).</p>
+  </header>
+  <div class="concept"><p>\(a_k=\frac{1}{\pi}\int_0^{2\pi}f(t)\cos kt\,dt,\quad b_k=\frac{1}{\pi}\int_0^{2\pi}f(t)\operatorname{sen}kt\,dt\), y la aproximación es \(\frac{a_0}{2}+\sum_{k=1}^{n}(a_k\cos kt+b_k\operatorname{sen}kt)\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="row"><label>Función <select id="fo-f"><option value="saw">f(t) = t (ejemplo de la sección 6.8)</option><option value="sq">onda cuadrada</option><option value="tri">|t − π|</option><option value="par">(t − π)²</option></select></label></div>
+      <div id="fo-sl"></div>
+      <div id="fo-out" class="result"></div>
+    </div>
+    <div class="stack"><div class="canvas short"><canvas id="fo-cv" aria-label="Función y aproximación de Fourier"></canvas></div><div class="legend"><span><i style="background:var(--ink)"></i>f</span><span><i style="background:var(--c4)"></i>aproximación de orden n</span></div></div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
