@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 1 · Ecuaciones lineales — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap1.js"></script>
+</head>
+<body data-page="cap1">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 1</div>
+  <h1>Ecuaciones lineales en álgebra lineal</h1>
+  <p>Sistemas de ecuaciones, reducción por filas, combinaciones lineales, independencia y transformaciones lineales. Todas las cuentas son exactas: se trabaja con fracciones, no con decimales.</p>
+</header>
+
+<section class="tool" id="reduccion">
+  <header>
+    <span class="secref">Secciones 1.1, 1.2 y 1.5</span>
+    <h2>Reducción por filas paso a paso</h2>
+    <p class="lede">Escribe la matriz aumentada de un sistema. En modo automático se aplica el algoritmo de reducción por filas del libro; en modo manual tú eliges cada operación elemental.</p>
+  </header>
+  <div class="concept">
+    <p><b>Operaciones elementales de fila:</b> reemplazo (\(F_i \to F_i + kF_j\)), intercambio (\(F_i \leftrightarrow F_j\)) y escalamiento (\(F_i \to kF_i\), \(k\neq0\)). Ninguna cambia el conjunto solución.</p>
+    <p><b>Existencia y unicidad (teorema 2):</b> el sistema es consistente si y solo si la columna de la derecha no es columna pivote. Si es consistente, la solución es única cuando no hay variables libres.</p>
+  </div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div id="r-ed"></div>
+      <label class="row"><input type="checkbox" id="r-aug" checked> La última columna es el lado derecho (matriz aumentada)</label>
+      <div class="row" role="group" aria-label="Modo">
+        <button class="chip" type="button" id="r-auto" aria-pressed="true">Automático</button>
+        <button class="chip" type="button" id="r-man" aria-pressed="false">Manual</button>
+      </div>
+      <div id="r-sum" class="result"></div>
+    </div>
+    <div class="out">
+      <div id="r-autobox"><div id="r-steps"></div></div>
+      <div id="r-manbox" hidden>
+        <div class="mathbox" id="r-cur"></div>
+        <div class="ops">
+          <select id="r-op" aria-label="Operación">
+            <option value="repl">Reemplazo: F_i → F_i + k F_j</option>
+            <option value="swap">Intercambio: F_i ↔ F_j</option>
+            <option value="scale">Escalamiento: F_i → k F_i</option>
+          </select>
+          <label>i <select id="r-i"></select></label>
+          <label id="r-jl">j <select id="r-j"></select></label>
+          <label id="r-kl">k <input type="text" id="r-k" value="1"></label>
+          <button class="btn primary" type="button" id="r-apply">Aplicar</button>
+          <button class="btn" type="button" id="r-undo">Deshacer</button>
+          <button class="btn" type="button" id="r-restart">Reiniciar</button>
+        </div>
+        <p class="err" id="r-merr" hidden></p>
+        <div id="r-state" class="row"></div>
+        <div id="r-hist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="gen">
+  <header>
+    <span class="secref">Secciones 1.3 y 1.4</span>
+    <h2>Combinaciones lineales y Gen{v₁, v₂}</h2>
+    <p class="lede">Arrastra \(\mathbf{v}_1\), \(\mathbf{v}_2\) y \(\mathbf{b}\). Con los deslizadores formas \(x_1\mathbf{v}_1 + x_2\mathbf{v}_2\). La rejilla inclinada son las combinaciones con coeficientes enteros.</p>
+  </header>
+  <div class="concept"><p>\(\mathbf{b}\) está en \(\operatorname{Gen}\{\mathbf{v}_1,\mathbf{v}_2\}\) si y solo si la ecuación vectorial \(x_1\mathbf{v}_1+x_2\mathbf{v}_2=\mathbf{b}\), o la ecuación matricial \(A\mathbf{x}=\mathbf{b}\) con \(A=[\mathbf{v}_1\ \mathbf{v}_2]\), tiene solución.</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div id="g-sl"></div>
+      <div class="row"><button class="btn primary" type="button" id="g-solve">Resolver para b</button></div>
+      <div id="g-out" class="result"></div>
+    </div>
+    <div class="stack">
+      <div class="canvas"><canvas id="g-cv" aria-label="Plano con v1, v2 y b"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>v₁ y x₁v₁</span><span><i style="background:var(--c2)"></i>v₂ y x₂v₂</span><span><i style="background:var(--c4)"></i>x₁v₁ + x₂v₂</span><span><i style="background:var(--c3)"></i>b</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="independencia">
+  <header>
+    <span class="secref">Sección 1.7</span>
+    <h2>Independencia lineal</h2>
+    <p class="lede">Escribe los vectores como columnas. Se resuelve \(A\mathbf{x}=\mathbf{0}\): si hay variables libres, los vectores son dependientes y aparece una relación de dependencia.</p>
+  </header>
+  <div class="concept"><p>\(\{\mathbf{v}_1,\dots,\mathbf{v}_p\}\) es linealmente independiente si la única solución de \(x_1\mathbf{v}_1+\cdots+x_p\mathbf{v}_p=\mathbf{0}\) es la trivial. Atajos: si \(p&gt;n\) o si algún \(\mathbf{v}_i=\mathbf{0}\), el conjunto es dependiente (teoremas 8 y 9).</p></div>
+  <div class="cols">
+    <div id="i-ed"></div>
+    <div id="i-out" class="out"></div>
+  </div>
+</section>
+
+<section class="tool" id="transformaciones">
+  <header>
+    <span class="secref">Secciones 1.8 y 1.9</span>
+    <h2>Transformaciones lineales del plano</h2>
+    <p class="lede">Elige una matriz o un ejemplo de las tablas de la sección 1.9 y mira cómo deforma la rejilla, el cuadrado unitario y la figura. El deslizador \(t\) anima el paso de \(I\) a \(A\).</p>
+  </header>
+  <div class="concept"><p>Toda transformación lineal \(T:\mathbb{R}^2\to\mathbb{R}^2\) es \(T(\mathbf{x})=A\mathbf{x}\) con \(A=[\,T(\mathbf{e}_1)\ \ T(\mathbf{e}_2)\,]\), la <b>matriz estándar</b>. \(T\) es uno a uno si las columnas de \(A\) son linealmente independientes, y es sobre si generan \(\mathbb{R}^2\) (teorema 12).</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="row">
+        <select id="t-preset" aria-label="Ejemplos de la sección 1.9"></select>
+      </div>
+      <div id="t-sl"></div>
+      <div id="t-ed"></div>
+      <div class="row"><button class="btn primary" type="button" id="t-anim">▶ Animar</button></div>
+      <div id="t-out" class="result"></div>
+    </div>
+    <div class="stack">
+      <div class="canvas"><canvas id="t-cv" aria-label="Transformación del plano"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>T(e₁)</span><span><i style="background:var(--c2)"></i>T(e₂)</span><span><i style="background:var(--c4)"></i>figura transformada</span><span><i style="background:var(--c3)"></i>x y T(x) (arrastra x)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="quimica">
+  <header>
+    <span class="secref">Sección 1.6</span>
+    <h2>Balanceo de ecuaciones químicas</h2>
+    <p class="lede">Escribe reactivos y productos separados por «+». Cada elemento da una ecuación lineal homogénea; la solución con los enteros positivos más pequeños balancea la reacción.</p>
+  </header>
+  <div class="concept"><p>Como en el ejemplo del propano de la sección 1.6: a cada compuesto se le asocia un vector con la cantidad de átomos de cada elemento, y se busca \(x_1\mathbf{v}_1+\cdots=\,x_k\mathbf{v}_k+\cdots\), es decir, un vector del espacio nulo.</p></div>
+  <div class="cols">
+    <div class="stack">
+      <label class="stack"><span class="lbl">Reactivos</span><input type="text" id="q-l" value="C3H8 + O2"></label>
+      <label class="stack"><span class="lbl">Productos</span><input type="text" id="q-r" value="CO2 + H2O"></label>
+      <div class="row"><select id="q-preset" aria-label="Ejemplos de reacciones"></select><button class="btn primary" type="button" id="q-go">Balancear</button></div>
+    </div>
+    <div id="q-out" class="out"></div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
