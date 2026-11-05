@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 5 · Valores propios — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap5.js"></script>
+</head>
+<body data-page="cap5">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 5</div>
+  <h1>Valores propios y vectores propios</h1>
+  <p>Vectores que solo se estiran, la ecuación característica, diagonalización, valores propios complejos, sistemas dinámicos discretos y continuos, y el método de las potencias.</p>
+</header>
+
+<section class="tool" id="propios">
+  <header>
+    <span class="secref">Sección 5.1</span>
+    <h2>¿Cuándo es Ax paralelo a x?</h2>
+    <p class="lede">Arrastra \(\mathbf{x}\) (o usa «Barrer») y observa \(A\mathbf{x}\). Cuando quedan sobre la misma recta, \(\mathbf{x}\) es un vector propio: \(A\mathbf{x}=\lambda\mathbf{x}\). La curva es la imagen del círculo unitario.</p>
+  </header>
+  <div class="concept"><p>Un <b>vector propio</b> de \(A\) es un \(\mathbf{x}\neq\mathbf{0}\) con \(A\mathbf{x}=\lambda\mathbf{x}\); \(\lambda\) es el <b>valor propio</b>. Los vectores propios de \(\lambda\), junto con \(\mathbf{0}\), forman el espacio propio \(\operatorname{Nul}(A-\lambda I)\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div id="ep-ed"></div><div class="row"><button class="btn primary" type="button" id="ep-sweep">▶ Barrer el círculo</button></div><div id="ep-out" class="result"></div></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="ep-cv" aria-label="x y Ax"></canvas><div class="hud" id="ep-hud"></div></div>
+      <div class="legend"><span><i style="background:var(--c3)"></i>x</span><span><i style="background:var(--c4)"></i>Ax</span><span><i style="background:var(--c1)"></i>rectas propias</span><span><i style="background:var(--c5)"></i>imagen del círculo unitario</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="caracteristica">
+  <header>
+    <span class="secref">Sección 5.2</span>
+    <h2>Ecuación característica y espacios propios</h2>
+    <p class="lede">Se calcula \(\det(A-\lambda I)\) en forma exacta. Los valores propios racionales y sus espacios propios salen exactos; los demás se aproximan numéricamente.</p>
+  </header>
+  <div class="concept"><p>\(\lambda\) es valor propio si y solo si \(\det(A-\lambda I)=0\). La <b>multiplicidad algebraica</b> es su multiplicidad como raíz; la <b>geométrica</b>, la dimensión del espacio propio. Siempre \(1\le\text{geom}\le\text{alg}\).</p></div>
+  <div class="cols">
+    <div id="cp-ed"></div>
+    <div class="out" id="cp-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="diagonalizacion">
+  <header>
+    <span class="secref">Sección 5.3</span>
+    <h2>Diagonalización y potencias</h2>
+    <p class="lede">\(A\) es diagonalizable si tiene \(n\) vectores propios linealmente independientes. Entonces \(A=PDP^{-1}\) y \(A^k=PD^kP^{-1}\), que es muy fácil de calcular.</p>
+  </header>
+  <div class="concept"><p><b>Teorema 7:</b> \(A\) es diagonalizable si y solo si la suma de las dimensiones de sus espacios propios es \(n\), es decir, si para cada valor propio la multiplicidad geométrica es igual a la algebraica.</p></div>
+  <div class="cols">
+    <div class="stack"><div id="dg-ed"></div><div id="dg-sl"></div></div>
+    <div class="out" id="dg-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="complejos">
+  <header>
+    <span class="secref">Sección 5.5</span>
+    <h2>Valores propios complejos: rotación y escala</h2>
+    <p class="lede">Si \(A\) (real, \(2\times2\)) tiene valores propios \(\lambda=a\mp bi\), entonces \(A=PCP^{-1}\) con \(C=\begin{bmatrix}a&amp;-b\\b&amp;a\end{bmatrix}\): una rotación de ángulo \(\varphi\) compuesta con una escala por \(r=|\lambda|\) (teorema 9).</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack"><div id="cx-ed"></div><div id="cx-out" class="result"></div></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="cx-cv" aria-label="Iteraciones de A"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c4)"></i>xₖ = Aᵏx₀ (arrastra x₀)</span><span><i style="background:var(--c5)"></i>elipses invariantes de P</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="dinamicos">
+  <header>
+    <span class="secref">Secciones 5.6 y 5.7</span>
+    <h2>Retratos de fase: sistemas discretos y continuos</h2>
+    <p class="lede">Haz clic en el plano para lanzar trayectorias. En modo discreto se dibuja \(\mathbf{x}_{k+1}=A\mathbf{x}_k\); en modo continuo, las soluciones de \(\mathbf{x}'=A\mathbf{x}\).</p>
+  </header>
+  <div class="concept"><p><b>Discreto:</b> con valores propios \(|\lambda|&lt;1\) el origen es un atractor; \(|\lambda|&gt;1\), un repulsor; uno de cada tipo, un punto silla. <b>Continuo:</b> lo que cuenta es el signo de la parte real: \(\mathbf{x}(t)=c_1\mathbf{v}_1e^{\lambda_1t}+c_2\mathbf{v}_2e^{\lambda_2t}\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="row" role="group" aria-label="Tipo de sistema"><button class="chip" type="button" id="ds-d" aria-pressed="true">Discreto (5.6)</button><button class="chip" type="button" id="ds-c" aria-pressed="false">Continuo (5.7)</button><button class="chip" type="button" id="ds-clear">Borrar trayectorias</button></div>
+      <div id="ds-ed"></div><div id="ds-out" class="result"></div>
+    </div>
+    <div class="stack">
+      <div class="canvas"><canvas id="ds-cv" aria-label="Retrato de fase"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c4)"></i>trayectorias</span><span><i style="background:var(--c1)"></i>direcciones propias</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="potencias">
+  <header>
+    <span class="secref">Sección 5.8</span>
+    <h2>Método de las potencias</h2>
+    <p class="lede">Si \(A\) tiene un valor propio estrictamente dominante, la sucesión \(\mathbf{x}_{k+1}=A\mathbf{x}_k/\mu_k\) (con \(\mu_k\) la entrada de mayor valor absoluto de \(A\mathbf{x}_k\)) tiende a un vector propio y \(\mu_k\to\lambda_1\). El método inverso con \(\alpha\) usa \((A-\alpha I)^{-1}\) para hallar el valor propio más cercano a \(\alpha\).</p>
+  </header>
+  <div class="cols">
+    <div class="stack"><div id="pw-ed"></div><div id="pw-x"></div>
+      <div class="row"><label class="row"><input type="checkbox" id="pw-inv"> Método inverso de las potencias con α =</label><input type="text" id="pw-a" value="1.9" style="width:80px"></div>
+      <label>Iteraciones <input type="number" id="pw-n" value="8" min="1" max="40" style="width:80px"></label>
+    </div>
+    <div class="out" id="pw-out"></div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
