@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 7 · Matrices simétricas y formas cuadráticas — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap7.js"></script>
+</head>
+<body data-page="cap7">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 7</div>
+  <h1>Matrices simétricas y formas cuadráticas</h1>
+  <p>Diagonalización ortogonal y descomposición espectral, formas cuadráticas, optimización restringida, descomposición en valores singulares y análisis de componentes principales.</p>
+</header>
+
+<section class="tool" id="espectral">
+  <header>
+    <span class="secref">Sección 7.1</span>
+    <h2>Diagonalización ortogonal y descomposición espectral</h2>
+    <p class="lede">Una matriz simétrica siempre se puede escribir como \(A=PDP^{T}\) con \(P\) ortogonal. Cuando los valores propios son racionales, las matrices de proyección \(\mathbf{u}_i\mathbf{u}_i^{T}\) salen exactas.</p>
+  </header>
+  <div class="concept"><p><b>Teorema espectral:</b> si \(A=A^{T}\), sus valores propios son reales, los espacios propios son mutuamente ortogonales y \(A=\lambda_1\mathbf{u}_1\mathbf{u}_1^{T}+\cdots+\lambda_n\mathbf{u}_n\mathbf{u}_n^{T}\).</p></div>
+  <div class="cols">
+    <div id="sp-ed"></div>
+    <div class="out" id="sp-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="formas">
+  <header>
+    <span class="secref">Sección 7.2</span>
+    <h2>Formas cuadráticas y ejes principales</h2>
+    <p class="lede">\(Q(\mathbf{x})=ax_1^2+2bx_1x_2+cx_2^2=\mathbf{x}^{T}A\mathbf{x}\) con \(A=\begin{bmatrix}a&amp;b\\b&amp;c\end{bmatrix}\). Mueve los coeficientes y mira las curvas de nivel \(Q(\mathbf{x})=k\) y los ejes principales.</p>
+  </header>
+  <div class="concept"><p>Con \(\mathbf{x}=P\mathbf{y}\) (\(P\) ortogonal de vectores propios), \(Q=\lambda_1y_1^2+\lambda_2y_2^2\) no tiene término cruzado (teorema 4). \(Q\) es <b>definida positiva</b> si todos los \(\lambda&gt;0\), <b>definida negativa</b> si todos son \(&lt;0\), e <b>indefinida</b> si hay de ambos signos (teorema 5).</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div id="fq-sl"></div><div id="fq-out" class="result"></div></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="fq-cv" aria-label="Curvas de nivel de la forma cuadrática"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>Q = k &gt; 0</span><span><i style="background:var(--c2)"></i>Q = k &lt; 0</span><span><i style="background:var(--c3)"></i>ejes principales</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="optimizacion">
+  <header>
+    <span class="secref">Sección 7.3</span>
+    <h2>Optimización restringida</h2>
+    <p class="lede">Sobre el círculo \(\|\mathbf{x}\|=1\), el máximo de \(Q(\mathbf{x})\) es el mayor valor propio y se alcanza en su vector propio unitario; el mínimo es el menor (teorema 6). Arrastra el punto por el círculo.</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack"><div id="op-ed"></div><div id="op-out" class="result"></div></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="op-cv" aria-label="Punto sobre el círculo unitario"></canvas><div class="hud" id="op-hud"></div></div>
+      <div class="canvas short"><canvas id="op-cv2" aria-label="Q a lo largo del círculo"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="svd">
+  <header>
+    <span class="secref">Sección 7.4</span>
+    <h2>Descomposición en valores singulares</h2>
+    <p class="lede">\(A=U\Sigma V^{T}\): \(V^{T}\) gira el círculo unitario, \(\Sigma\) lo estira a lo largo de los ejes y \(U\) lo gira a su posición final. El deslizador recorre las tres etapas para una matriz \(2\times2\); debajo está la SVD de cualquier matriz \(m\times n\).</p>
+  </header>
+  <div class="concept"><p>Los valores singulares \(\sigma_i=\sqrt{\lambda_i}\) son las raíces de los valores propios de \(A^{T}A\); las columnas de \(V\) son sus vectores propios y \(\mathbf{u}_i=A\mathbf{v}_i/\sigma_i\). El rango de \(A\) es el número de valores singulares no nulos.</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div id="sv-ed2"></div><div id="sv-sl"></div><div id="sv-out2" class="result"></div></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="sv-cv" aria-label="Círculo unitario y su imagen"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>σ₁u₁</span><span><i style="background:var(--c2)"></i>σ₂u₂</span><span><i style="background:var(--c5)"></i>imagen del círculo</span></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div id="sv-ed"></div>
+    <div class="out" id="sv-out"></div>
+  </div>
+</section>
+
+<section class="tool" id="pca">
+  <header>
+    <span class="secref">Sección 7.5</span>
+    <h2>Análisis de componentes principales</h2>
+    <p class="lede">Para datos centrados, la matriz de covarianza \(S=\frac{1}{N-1}BB^{T}\) es simétrica. Sus vectores propios son las direcciones principales y sus valores propios, las varianzas a lo largo de ellas. Haz clic para agregar puntos o genera una nube.</p>
+  </header>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div id="pc-sl"></div>
+      <div class="row"><button class="btn primary" type="button" id="pc-gen">Generar nube</button><button class="btn" type="button" id="pc-clear">Vaciar</button></div>
+      <div id="pc-out" class="result"></div>
+    </div>
+    <div class="stack">
+      <div class="canvas"><canvas id="pc-cv" aria-label="Nube de puntos y componentes principales"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c3)"></i>datos</span><span><i style="background:var(--c1)"></i>1.ª componente</span><span><i style="background:var(--c2)"></i>2.ª componente</span></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>

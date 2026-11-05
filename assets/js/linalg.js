@@ -353,7 +353,7 @@
     const m = A.length, n = A[0].length; const At = A[0].map((_, j) => A.map((r) => r[j]));
     const AtA = At.map((r) => A[0].map((_, j) => r.reduce((s, v, k) => s + v * A[k][j], 0)));
     const { values, vectors } = jacobiEig(AtA);
-    const sig = values.map((v) => Math.sqrt(Math.max(0, v)));
+    const vmax = Math.max(...values, 0); const sig = values.map((v) => (v < 1e-12 * vmax ? 0 : Math.sqrt(Math.max(0, v))));
     const us = [];
     sig.forEach((s, i) => { if (s > 1e-10 && us.length < m) { const v = vectors[i]; us.push(A.map((r) => r.reduce((t, a, k) => t + a * v[k], 0) / s)); } });
     // completar U con Gram–Schmidt sobre la base canónica
