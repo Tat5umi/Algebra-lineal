@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Álgebra lineal interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/fraction.js"></script>
+<script defer src="assets/js/linalg.js"></script>
+<script defer src="assets/js/ui.js"></script>
+<script defer src="assets/js/home.js"></script>
+</head>
+<body data-page="home">
+<main class="home">
+  <section class="hero">
+    <div class="kicker" style="font-family:var(--f-mono);font-size:12.5px;color:var(--acc)">LAY · LAY · McDONALD — ÁLGEBRA LINEAL Y SUS APLICACIONES, 5.ª ED.</div>
+    <h1>Álgebra lineal interactiva</h1>
+    <p>Un laboratorio para cada tema del libro. Escribe tus propias matrices, arrastra vectores y mira cada paso: las cuentas se hacen con fracciones exactas, como se resolverían a mano, y los temas geométricos se ven en el plano.</p>
+  </section>
+  <div class="chap-grid">
+    <a class="chap-card" href="capitulos/cap1.html"><span class="n">CAPÍTULO 1</span><h3>Ecuaciones lineales en álgebra lineal</h3><ul><li>Reducción por filas paso a paso (automática y manual)</li><li>Combinaciones lineales y Gen{v₁, v₂}</li><li>Independencia lineal</li><li>Transformaciones lineales del plano</li><li>Balanceo de ecuaciones químicas</li></ul></a>
+    <a class="chap-card" href="capitulos/cap2.html"><span class="n">CAPÍTULO 2</span><h3>Álgebra de matrices</h3><ul><li>Producto de matrices fila por columna</li><li>Inversa por reducción de [A I]</li><li>Teorema de la matriz invertible</li><li>Factorización LU</li><li>Modelo de Leontief · gráficos por computadora</li><li>Col A, Nul A y rango</li></ul></a>
+    <a class="chap-card" href="capitulos/cap3.html"><span class="n">CAPÍTULO 3</span><h3>Determinantes</h3><ul><li>Expansión por cofactores</li><li>Determinante por reducción por filas</li><li>Regla de Cramer e inversa por adjunta</li><li>Área, orientación y transformaciones</li></ul></a>
+    <a class="chap-card" href="capitulos/cap4.html"><span class="n">CAPÍTULO 4</span><h3>Espacios vectoriales</h3><ul><li>Polinomios: independencia, bases y coordenadas</li><li>Sistemas de coordenadas en ℝ²</li><li>Cambio de base</li><li>Ecuaciones en diferencias</li><li>Cadenas de Markov</li></ul></a>
+    <a class="chap-card" href="capitulos/cap5.html"><span class="n">CAPÍTULO 5</span><h3>Valores propios y vectores propios</h3><ul><li>¿Cuándo es Ax paralelo a x?</li><li>Ecuación característica y espacios propios</li><li>Diagonalización y potencias</li><li>Valores propios complejos</li><li>Retratos de fase discretos y continuos</li><li>Método de las potencias</li></ul></a>
+    <a class="chap-card" href="capitulos/cap6.html"><span class="n">CAPÍTULO 6</span><h3>Ortogonalidad y mínimos cuadrados</h3><ul><li>Producto interior y proyecciones</li><li>Gram–Schmidt, QR y proyección sobre W</li><li>Mínimos cuadrados y ajuste de curvas</li><li>Polinomios ortogonales (Legendre)</li><li>Aproximación de Fourier</li></ul></a>
+    <a class="chap-card" href="capitulos/cap7.html"><span class="n">CAPÍTULO 7</span><h3>Matrices simétricas y formas cuadráticas</h3><ul><li>Diagonalización ortogonal y descomposición espectral</li><li>Formas cuadráticas y ejes principales</li><li>Optimización restringida</li><li>Descomposición en valores singulares</li><li>Componentes principales</li></ul></a>
+    <a class="chap-card" href="capitulos/cap8.html"><span class="n">CAPÍTULO 8</span><h3>Geometría de espacios vectoriales</h3><ul><li>Coordenadas baricéntricas</li><li>Envolvente convexa</li><li>Hiperplanos y separación</li><li>Curvas de Bézier</li></ul></a>
+  </div>
+  <section class="tool">
+    <header><h2>Cómo usar las herramientas</h2></header>
+    <div class="cols">
+      <div class="stack">
+        <p><b>Matrices.</b> Cada celda acepta enteros, fracciones (<code>3/4</code>) o decimales (<code>0.25</code>, que se convierte en \(\tfrac14\)). Con Enter o las flechas pasas de celda en celda. «Ejemplos…» carga matrices del libro y «Aleatoria» llena con enteros.</p>
+        <p><b>Pasos.</b> Las herramientas con algoritmos muestran cada operación. Usa ← y → o «Ver todos» para revisar el procedimiento completo.</p>
+      </div>
+      <div class="stack">
+        <p><b>Planos.</b> Los círculos se arrastran con el ratón o con el dedo. En algunas herramientas, un clic en el plano agrega puntos. Para hacer zoom usa Ctrl + rueda.</p>
+        <p><b>Exactitud.</b> Todo lo que se puede hacer con fracciones se hace así. Solo se aproxima cuando el resultado es irracional (raíces, valores propios irracionales, SVD), y se indica con \(\approx\).</p>
+      </div>
+    </div>
+  </section>
+  <p class="foot">Material de estudio basado en la estructura y los ejemplos de D. C. Lay, S. R. Lay y J. J. McDonald, <i>Álgebra lineal y sus aplicaciones</i>, 5.ª ed., Pearson, 2016. Los textos de las herramientas son resúmenes propios, no reproducciones del libro.</p>
+</main>
+</body>
+</html>

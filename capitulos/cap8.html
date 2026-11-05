@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cap. 8 · Geometría de espacios vectoriales — Álgebra lineal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/js/fraction.js"></script>
+<script defer src="../assets/js/linalg.js"></script>
+<script defer src="../assets/js/ui.js"></script>
+<script defer src="../assets/js/cap8.js"></script>
+</head>
+<body data-page="cap8">
+<main class="page">
+<aside id="tocwrap"><p class="toclab">En este capítulo</p><nav id="toc"></nav></aside>
+<div class="content">
+<header class="chap-head">
+  <div class="kicker">CAPÍTULO 8</div>
+  <h1>Geometría de espacios vectoriales</h1>
+  <p>Combinaciones afines y coordenadas baricéntricas, conjuntos convexos, hiperplanos y curvas de Bézier.</p>
+</header>
+
+<section class="tool" id="baricentricas">
+  <header>
+    <span class="secref">Secciones 8.1 y 8.2</span>
+    <h2>Combinaciones afines y coordenadas baricéntricas</h2>
+    <p class="lede">Arrastra los vértices del triángulo y el punto \(\mathbf{p}\). Si \(\{\mathbf{a}_1,\mathbf{a}_2,\mathbf{a}_3\}\) es afínmente independiente, todo \(\mathbf{p}\) del plano se escribe de forma única como \(\mathbf{p}=r\mathbf{a}_1+s\mathbf{a}_2+t\mathbf{a}_3\) con \(r+s+t=1\).</p>
+  </header>
+  <div class="concept"><p>Se resuelve con coordenadas homogéneas: \(\begin{bmatrix}\tilde{\mathbf{a}}_1&amp;\tilde{\mathbf{a}}_2&amp;\tilde{\mathbf{a}}_3\end{bmatrix}\begin{bmatrix}r\\s\\t\end{bmatrix}=\tilde{\mathbf{p}}\), con \(\tilde{\mathbf{v}}=(\mathbf{v},1)\). El punto está dentro del triángulo exactamente cuando \(r,s,t\ge0\) (combinación convexa). Además \(r\) es el cociente de áreas \(\text{área}(\mathbf{p}\mathbf{a}_2\mathbf{a}_3)/\text{área}(\mathbf{a}_1\mathbf{a}_2\mathbf{a}_3)\).</p></div>
+  <div class="cols wide-r">
+    <div id="bc-out" class="result"></div>
+    <div class="stack">
+      <div class="canvas"><canvas id="bc-cv" aria-label="Triángulo y punto p"></canvas></div>
+      <div class="legend"><span><i style="background:var(--c1)"></i>a₁</span><span><i style="background:var(--c2)"></i>a₂</span><span><i style="background:var(--c3)"></i>a₃</span><span><i style="background:var(--c4)"></i>p</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tool" id="convexa">
+  <header>
+    <span class="secref">Sección 8.3</span>
+    <h2>Envolvente convexa</h2>
+    <p class="lede">Haz clic para agregar puntos de \(S\). La envolvente convexa \(\operatorname{conv}S\) es el conjunto de todas las combinaciones convexas de puntos de \(S\): el menor conjunto convexo que lo contiene. Arrastra \(\mathbf{p}\) para ver si pertenece.</p>
+  </header>
+  <div class="concept"><p><b>Teorema de Carathéodory:</b> en \(\mathbb{R}^n\), cada punto de \(\operatorname{conv}S\) es combinación convexa de a lo sumo \(n+1\) puntos de \(S\). En el plano bastan tres: un triángulo de vértices en \(S\) que contiene a \(\mathbf{p}\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div class="row"><button class="btn" type="button" id="cv-clear">Vaciar</button><button class="btn" type="button" id="cv-rand">Puntos al azar</button></div><div id="cv-out" class="result"></div></div>
+    <div class="stack"><div class="canvas"><canvas id="cv-cv" aria-label="Puntos y envolvente convexa"></canvas></div></div>
+  </div>
+</section>
+
+<section class="tool" id="hiperplanos">
+  <header>
+    <span class="secref">Sección 8.4</span>
+    <h2>Hiperplanos y semiespacios</h2>
+    <p class="lede">En \(\mathbb{R}^2\) un hiperplano es una recta \(H=[f:d]=\{\mathbf{x}: \mathbf{n}\cdot\mathbf{x}=d\}\). Arrastra el vector normal \(\mathbf{n}\) y mueve \(d\); los puntos se clasifican según el semiespacio abierto al que pertenecen.</p>
+  </header>
+  <div class="concept"><p>\(H\) <b>separa</b> los conjuntos \(A\) y \(B\) si uno queda en \([f\ge d]\) y el otro en \([f\le d]\). Para conjuntos compactos y convexos disjuntos siempre existe un hiperplano que los separa estrictamente (teorema 12).</p></div>
+  <div class="cols wide-r">
+    <div class="stack"><div id="hp-sl"></div><div id="hp-out" class="result"></div></div>
+    <div class="stack"><div class="canvas"><canvas id="hp-cv" aria-label="Hiperplano y semiespacios"></canvas></div><div class="legend"><span><i style="background:var(--c1)"></i>conjunto A</span><span><i style="background:var(--c2)"></i>conjunto B</span><span><i style="background:var(--c4)"></i>H y su normal</span></div></div>
+  </div>
+</section>
+
+<section class="tool" id="bezier">
+  <header>
+    <span class="secref">Sección 8.6</span>
+    <h2>Curvas de Bézier</h2>
+    <p class="lede">Arrastra los puntos de control. El algoritmo de De Casteljau construye \(\mathbf{x}(t)\) con interpolaciones lineales sucesivas; la curva queda dentro de la envolvente convexa de los puntos de control.</p>
+  </header>
+  <div class="concept"><p>Bézier cúbica: \(\mathbf{x}(t)=(1-t)^3\mathbf{p}_0+3t(1-t)^2\mathbf{p}_1+3t^2(1-t)\mathbf{p}_2+t^3\mathbf{p}_3=G\,M_B\,\mathbf{u}(t)\), con \(G=[\mathbf{p}_0\ \mathbf{p}_1\ \mathbf{p}_2\ \mathbf{p}_3]\) y \(\mathbf{u}(t)=(1,t,t^2,t^3)\).</p></div>
+  <div class="cols wide-r">
+    <div class="stack">
+      <div class="row" role="group" aria-label="Grado"><button class="chip" type="button" data-bz="2" aria-pressed="false">Cuadrática</button><button class="chip" type="button" data-bz="3" aria-pressed="true">Cúbica</button></div>
+      <div id="bz-sl"></div><label class="row"><input type="checkbox" id="bz-hull" checked> Mostrar la envolvente convexa de los puntos de control</label>
+      <div id="bz-out" class="result"></div>
+    </div>
+    <div class="stack"><div class="canvas"><canvas id="bz-cv" aria-label="Curva de Bézier"></canvas></div><div class="legend"><span><i style="background:var(--c4)"></i>curva</span><span><i style="background:var(--c5)"></i>construcción de De Casteljau</span></div></div>
+  </div>
+</section>
+</div>
+</main>
+</body>
+</html>
